@@ -738,26 +738,47 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .welcome-card h1 { font-size: 1.5rem; margin-bottom: 8px; color: #fff; }
   .welcome-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; line-height: 1.5; }
 
-  /* BARRE SUPERIEURE */
-  header {
-    background: var(--panel); border-bottom: 1px solid var(--border); padding: 10px 18px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  /* NAVIGATION UNIQUE EN HAUT */
+  nav.top-nav {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 18px; background: #0f172a; border-bottom: 1px solid var(--border);
   }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-badge { background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; font-weight: 800; padding: 6px 12px; border-radius: 8px; letter-spacing: 0.5px; }
-  .station-pill { background: var(--panel-2); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 0.88rem; }
-  .utc-clock { font-family: monospace; font-size: 1rem; color: var(--accent-2); font-weight: 700; }
-
-  /* NAVIGATION 7 ONGLETS */
-  nav.tabs {
-    display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 18px; background: #0f172a; border-bottom: 1px solid var(--border);
+  .tabs-group {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
   }
   .tab-btn {
-    background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px;
-    border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: 0.15s;
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 8px 13px;
+    border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.87rem; transition: 0.15s;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
   }
   .tab-btn:hover { color: #fff; border-color: var(--accent); }
   .tab-btn.active { background: var(--accent); color: #08101e; border-color: var(--accent); }
+  .tab-btn.adif-btn { background: var(--panel-2); color: var(--text); }
+  .utc-clock { font-family: monospace; font-size: 0.98rem; color: var(--accent-2); font-weight: 700; white-space: nowrap; }
+
+  /* BADGE STATION GRAVE SOUS ENREGISTRER */
+  .station-badge {
+    margin-top: 14px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    background: linear-gradient(135deg, #1b2838 0%, #0f1c2e 55%, #1c3144 100%);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    color: #e6c677;
+    letter-spacing: 0.4px;
+  }
+  .station-badge strong { color: #ffffff; }
+  .station-flag {
+    height: 20px;
+    width: auto;
+    border-radius: 3px;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  }
 
   main { padding: 16px 18px; max-width: 1600px; margin: 0 auto; }
   .tab-panel { display: none; }
@@ -833,26 +854,22 @@ HTML_PAGE = r"""<!DOCTYPE html>
   </div>
 </div>
 
-<!-- EN-TETE -->
-<header>
-  <div class="brand">
-    <div class="brand-badge">logbook_mqs</div>
-    <div class="station-pill" id="headerStation">Station : non configurée</div>
+<!-- BARRE D'ONGLETS UNIQUE EN HAUT (SANS TITRE logbook_mqs A GAUCHE) -->
+<nav class="top-nav">
+  <div class="tabs-group">
+    <button class="tab-btn active" onclick="openTab('tab-map', this)">🌍 Carte & Trafic</button>
+    <button class="tab-btn" onclick="openTab('tab-dx', this)">📍 DX Spots</button>
+    <button class="tab-btn" onclick="openTab('tab-udp', this)">📡 JTDX / WSJT-X</button>
+    <button class="tab-btn" onclick="openTab('tab-stats', this)">📊 Statistiques</button>
+    <button class="tab-btn" onclick="openTab('tab-prop', this)">☀️ Propagation</button>
+    <button class="tab-btn" onclick="openTab('tab-contact', this)">✉️ Contact @</button>
+    <button class="tab-btn" onclick="openTab('tab-settings', this)">⚙️ Réglages</button>
+    <label class="tab-btn adif-btn" style="margin:0;">
+      📥 Import ADIF <input type="file" accept=".adi,.adif" style="display:none;" onchange="importAdifFile(this)">
+    </label>
+    <a href="/api/export_adif" class="tab-btn adif-btn">📤 Export ADIF</a>
   </div>
-  <div style="display:flex; align-items:center; gap:14px;">
-    <span class="utc-clock" id="utcClock">00:00:00 UTC</span>
-  </div>
-</header>
-
-<!-- BARRE A 7 ONGLETS -->
-<nav class="tabs">
-  <button class="tab-btn active" onclick="openTab('tab-map', this)">🌍 Carte & Trafic</button>
-  <button class="tab-btn" onclick="openTab('tab-dx', this)">📍 DX Spots</button>
-  <button class="tab-btn" onclick="openTab('tab-udp', this)">📡 JTDX / WSJT-X</button>
-  <button class="tab-btn" onclick="openTab('tab-stats', this)">📊 Statistiques</button>
-  <button class="tab-btn" onclick="openTab('tab-prop', this)">☀️ Propagation</button>
-  <button class="tab-btn" onclick="openTab('tab-contact', this)">✉️ Contact @</button>
-  <button class="tab-btn" onclick="openTab('tab-settings', this)">⚙️ Réglages</button>
+  <span class="utc-clock" id="utcClock">00:00:00 UTC</span>
 </nav>
 
 <main>
@@ -879,590 +896,4 @@ HTML_PAGE = r"""<!DOCTYPE html>
           </div>
           <div>
             <label>Fréquence (MHz)</label>
-            <input type="text" id="qFreq" placeholder="14.074" oninput="autoBand()">
-          </div>
-          <div>
-            <label>Bande</label>
-            <select id="qBand">
-              <option value="">Auto</option>
-              <option>160m</option><option>80m</option><option>60m</option><option>40m</option>
-              <option>30m</option><option>20m</option><option>17m</option><option>15m</option>
-              <option>12m</option><option>10m</option><option>6m</option><option>2m</option><option>70cm</option>
-            </select>
-          </div>
-          <div>
-            <label>Mode</label>
-            <select id="qMode">
-              <option>FT8</option><option>FT4</option><option>SSB</option><option>CW</option>
-              <option>RTTY</option><option>PSK31</option><option>JS8</option><option>SSTV</option><option>FM</option><option>AM</option>
-            </select>
-          </div>
-          <div>
-            <label>RST Envoyé</label>
-            <input type="text" id="qRstS" value="-05">
-          </div>
-          <div>
-            <label>RST Reçu</label>
-            <input type="text" id="qRstR" value="-08">
-          </div>
-          <div>
-            <label>Locator DX</label>
-            <input type="text" id="qGrid" placeholder="JN18eu">
-          </div>
-          <div>
-            <label>Prénom / Nom</label>
-            <input type="text" id="qName">
-          </div>
-          <div>
-            <label>Pays / DXCC</label>
-            <input type="text" id="qCountry">
-          </div>
-        </div>
-        <div style="margin-bottom:10px;">
-          <label>Commentaire / QSL</label>
-          <input type="text" id="qComment" placeholder="Notes de trafic...">
-        </div>
-        <div id="lookupBanner" style="font-size:0.84rem; color:var(--accent-2); margin-bottom:10px; min-height:20px;"></div>
-        <button class="btn btn-green" style="width:100%; justify-content:center;" onclick="saveQso()">💾 Enregistrer le QSO</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>
-        <span>Carnet de Trafic (Logbook)</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input type="text" id="filterText" placeholder="Filtrer indicatif, pays, mode..." style="width:210px;" oninput="renderQsoTable()">
-          <select id="filterMode" style="width:130px;" onchange="renderQsoTable()">
-            <option value="">Tous modes</option>
-          </select>
-          <label class="btn btn-ghost" style="margin:0; cursor:pointer;">
-            📥 Import ADIF <input type="file" accept=".adi,.adif" style="display:none;" onchange="importAdifFile(this)">
-          </label>
-          <a href="/api/export_adif" class="btn btn-ghost" style="text-decoration:none;">📤 Export ADIF</a>
-        </div>
-      </h2>
-
-      <!-- BARRE DE PROGRESSION ADIF -->
-      <div id="adifProgressWrap" style="display:none; margin-bottom:12px; background:#0b1222; border:1px solid var(--border); border-radius:8px; padding:10px;">
-        <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:6px;">
-          <span id="adifProgressText">Préparation de l'import ADIF...</span>
-          <span id="adifProgressPct" style="font-weight:700; color:var(--accent);">0%</span>
-        </div>
-        <div style="width:100%; height:10px; background:#1e293b; border-radius:999px; overflow:hidden;">
-          <div id="adifProgressBar" style="width:0%; height:100%; background:var(--accent); transition:width 0.15s ease;"></div>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Date (UTC)</th><th>Heure</th><th>Indicatif</th><th>Bande</th><th>Fréq</th>
-              <th>Mode</th><th>RST S/R</th><th>Locator</th><th>Distance</th><th>Azimut</th><th>Nom / Pays</th><th>Source</th><th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="qsoTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ONGLET 2 : DX SPOTS -->
-  <section id="tab-dx" class="tab-panel">
-    <div class="card">
-      <h2>
-        <span>DX Cluster Temps Réel (HamQTH)</span>
-        <button class="btn" onclick="loadDxSpots()">🔄 Actualiser les Spots</button>
-      </h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Heure UTC</th><th>DX Indicatif</th><th>Fréquence</th><th>Bande</th><th>Spotter</th><th>Commentaire</th><th>Action</th></tr>
-          </thead>
-          <tbody id="dxTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ONGLET 3 : JTDX / WSJT-X UDP -->
-  <section id="tab-udp" class="tab-panel">
-    <div class="card">
-      <h2>
-        <span>Flux UDP Temps Réel (WSJT-X / JTDX — Port 2237)</span>
-        <span class="badge" id="udpBadge">En attente de paquets UDP...</span>
-      </h2>
-      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:12px;">
-        Dans WSJT-X ou JTDX : <b>Paramètres &gt; Reporting &gt; Serveur UDP</b>, indiquez l'IP de votre NAS QNAP et le port <b>2237</b>. Les QSO validés s'enregistrent automatiquement.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Heure UTC</th><th>Type</th><th>Client</th><th>Fréq / Mode</th><th>Message</th></tr>
-          </thead>
-          <tbody id="udpTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ONGLET 4 : STATISTIQUES -->
-  <section id="tab-stats" class="tab-panel">
-    <div class="kpi-row">
-      <div class="kpi"><div class="val" id="stTotal">0</div><div class="lbl">Total QSO enregistrés</div></div>
-      <div class="kpi"><div class="val" id="stCountries">0</div><div class="lbl">Pays / DXCC contactés</div></div>
-      <div class="kpi"><div class="val" id="stMaxDist">0 km</div><div class="lbl">Plus longue distance DX</div></div>
-      <div class="kpi"><div class="val" id="stTopMode">-</div><div class="lbl">Mode le plus utilisé</div></div>
-    </div>
-    <div class="grid-2">
-      <div class="card"><h2>Répartition par Bande</h2><div id="statsBands"></div></div>
-      <div class="card"><h2>Répartition par Mode</h2><div id="statsModes"></div></div>
-    </div>
-  </section>
-
-  <!-- ONGLET 5 : PROPAGATION -->
-  <section id="tab-prop" class="tab-panel">
-    <div class="prop-grid">
-      <div class="card">
-        <h2>Indices Solaires & Propagation HF (N0NBH)</h2>
-        <img src="https://www.hamqsl.com/solar101vhf.php" alt="Indices Solaires HF">
-      </div>
-      <div class="card">
-        <h2>Carte Ionosphérique MUF Mondiale (KC2G)</h2>
-        <img src="https://prop.kc2g.com/renders/current/mufd-normal-now.svg" alt="Carte MUF Mondiale">
-      </div>
-    </div>
-  </section>
-
-  <!-- ONGLET 6 : CONTACT -->
-  <section id="tab-contact" class="tab-panel">
-    <div class="card" style="max-width:640px;">
-      <h2>Contact & Support — logbook_mqs</h2>
-      <p style="color:var(--muted); line-height:1.6; margin-bottom:14px;">
-        Pour toute suggestion, retour d'expérience radioamateur ou question technique concernant <b>logbook_mqs</b> :
-      </p>
-      <p style="font-size:1.05rem; margin-bottom:16px;">
-        ✉️ E-mail : <a href="mailto:cn8dn@cn8dn.ma" style="color:var(--accent); font-weight:700;">cn8dn@cn8dn.ma</a>
-      </p>
-      <p style="color:var(--muted); font-size:0.85rem;">73 de CN8DN !</p>
-    </div>
-  </section>
-
-  <!-- ONGLET 7 : REGLAGES -->
-  <section id="tab-settings" class="tab-panel">
-    <div class="card" style="max-width:720px;">
-      <h2>Configuration de la Station & Services Externes</h2>
-      <div class="form-grid" style="margin-bottom:14px;">
-        <div><label>Mon Indicatif (MY_CALL)</label><input type="text" id="cfgCall" style="text-transform:uppercase;"></div>
-        <div><label>Mon Locator (MY_GRID)</label><input type="text" id="cfgGrid"></div>
-        <div><label>Utilisateur QRZ.com</label><input type="text" id="cfgQrzUser"></div>
-        <div><label>Mot de passe QRZ.com</label><input type="password" id="cfgQrzPass"></div>
-        <div><label>Utilisateur HamQTH</label><input type="text" id="cfgHamqthUser"></div>
-        <div><label>Mot de passe HamQTH</label><input type="password" id="cfgHamqthPass"></div>
-        <div><label>Port UDP WSJT-X / JTDX</label><input type="number" id="cfgUdpPort" value="2237"></div>
-        <div>
-          <label>Log auto UDP</label>
-          <select id="cfgAutoUdp"><option value="1">Activé</option><option value="0">Désactivé</option></select>
-        </div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-green" onclick="saveSettings()">💾 Enregistrer la configuration</button>
-        <button class="btn btn-warn" onclick="reopenWizard()">👋 Revoir l'écran de bienvenue</button>
-      </div>
-    </div>
-  </section>
-</main>
-
-<script>
-let appConfig = {};
-let allQsos = [];
-let map, stationMarker, qsoLayerGroup, terminatorLayer;
-
-function updateClock() {
-  const now = new Date();
-  document.getElementById('utcClock').textContent = now.toISOString().substr(11, 8) + ' UTC';
-}
-setInterval(updateClock, 1000);
-updateClock();
-
-function openTab(id, btn) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if (btn) btn.classList.add('active');
-  if (id === 'tab-map' && map) setTimeout(() => map.invalidateSize(), 150);
-  if (id === 'tab-dx') loadDxSpots();
-}
-
-function initMap() {
-  map = L.map('map', { worldCopyJump: true }).setView([33.5, -7.6], 3);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Tiles &copy; Esri &mdash; National Geographic',
-    maxZoom: 16
-}).addTo(map);
-  qsoLayerGroup = L.layerGroup().addTo(map);
-  try {
-    terminatorLayer = L.terminator({ fillOpacity: 0.28, color: '#38bdf8', weight: 1 }).addTo(map);
-    setInterval(() => { if (terminatorLayer) terminatorLayer.setTime(); }, 60000);
-  } catch (e) {}
-}
-
-async function loadConfig() {
-  const res = await fetch('/api/config');
-  appConfig = await res.json();
-  document.getElementById('cfgCall').value = appConfig.MY_CALL || '';
-  document.getElementById('cfgGrid').value = appConfig.MY_GRID || '';
-  document.getElementById('cfgQrzUser').value = appConfig.QRZ_USER || '';
-  document.getElementById('cfgQrzPass').value = appConfig.QRZ_PASS || '';
-  document.getElementById('cfgHamqthUser').value = appConfig.HAMQTH_USER || '';
-  document.getElementById('cfgHamqthPass').value = appConfig.HAMQTH_PASS || '';
-  document.getElementById('cfgUdpPort').value = appConfig.UDP_PORT || '2237';
-  document.getElementById('cfgAutoUdp').value = appConfig.AUTO_LOG_UDP || '1';
-
-  if (!appConfig.MY_CALL || !appConfig.MY_GRID || appConfig.SETUP_DONE !== '1') {
-    document.getElementById('wizCall').value = appConfig.MY_CALL || '';
-    document.getElementById('wizGrid').value = appConfig.MY_GRID || '';
-    document.getElementById('welcomeOverlay').style.display = 'flex';
-  } else {
-    document.getElementById('welcomeOverlay').style.display = 'none';
-  }
-
-  const label = appConfig.MY_CALL ? `${appConfig.MY_CALL} (${appConfig.MY_GRID || 'Locator ?'})` : 'Station non configurée';
-  document.getElementById('headerStation').textContent = label;
-
-  if (map && appConfig.MY_LAT && appConfig.MY_LON) {
-    if (stationMarker) map.removeLayer(stationMarker);
-    stationMarker = L.circleMarker([appConfig.MY_LAT, appConfig.MY_LON], {
-      radius: 7, color: '#10b981', fillColor: '#10b981', fillOpacity: 1
-    }).addTo(map).bindPopup(`<b>Ma Station : ${appConfig.MY_CALL}</b><br>${appConfig.MY_GRID}`);
-    map.setView([appConfig.MY_LAT, appConfig.MY_LON], 3);
-  }
-}
-
-async function finishWizard() {
-  const call = document.getElementById('wizCall').value.trim().toUpperCase();
-  const grid = document.getElementById('wizGrid').value.trim();
-  if (!call || !grid) {
-    alert('Veuillez renseigner votre indicatif et votre locator.');
-    return;
-  }
-  await fetch('/api/config', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ MY_CALL: call, MY_GRID: grid, SETUP_DONE: '1' })
-  });
-  await loadConfig();
-  await loadQsos();
-}
-
-async function reopenWizard() {
-  await fetch('/api/config', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ SETUP_DONE: '0' })
-  });
-  await loadConfig();
-}
-
-async function saveSettings() {
-  const payload = {
-    MY_CALL: document.getElementById('cfgCall').value.trim().toUpperCase(),
-    MY_GRID: document.getElementById('cfgGrid').value.trim(),
-    QRZ_USER: document.getElementById('cfgQrzUser').value.trim(),
-    QRZ_PASS: document.getElementById('cfgQrzPass').value.trim(),
-    HAMQTH_USER: document.getElementById('cfgHamqthUser').value.trim(),
-    HAMQTH_PASS: document.getElementById('cfgHamqthPass').value.trim(),
-    UDP_PORT: document.getElementById('cfgUdpPort').value.trim() || '2237',
-    AUTO_LOG_UDP: document.getElementById('cfgAutoUdp').value,
-    SETUP_DONE: (document.getElementById('cfgCall').value.trim() && document.getElementById('cfgGrid').value.trim()) ? '1' : '0'
-  };
-  await fetch('/api/config', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-  await loadConfig();
-  await loadQsos();
-  alert('Configuration enregistrée.');
-}
-
-function autoBand() {
-  const f = parseFloat(document.getElementById('qFreq').value);
-  const sel = document.getElementById('qBand');
-  if (!f) return;
-  const mapB = [
-    [1.8,2.0,'160m'],[3.5,4.0,'80m'],[5.0,5.5,'60m'],[7.0,7.3,'40m'],
-    [10.1,10.15,'30m'],[14.0,14.35,'20m'],[18.068,18.168,'17m'],
-    [21.0,21.45,'15m'],[24.89,24.99,'12m'],[28.0,29.7,'10m'],[50,54,'6m'],[144,148,'2m'],[430,440,'70cm']
-  ];
-  for (const [a, b, name] of mapB) {
-    if (f >= a && f <= b) { sel.value = name; break; }
-  }
-}
-
-async function lookupCall() {
-  const call = document.getElementById('qCall').value.trim().toUpperCase();
-  if (!call) return;
-  const banner = document.getElementById('lookupBanner');
-  banner.textContent = `Recherche de ${call} en cours...`;
-  const res = await fetch('/api/lookup/' + encodeURIComponent(call));
-  const d = await res.json();
-  if (d.grid) document.getElementById('qGrid').value = d.grid;
-  if (d.name) document.getElementById('qName').value = d.name;
-  if (d.country) document.getElementById('qCountry').value = d.country;
-  const distTxt = d.distance_km ? ` • ${d.distance_km} km (${d.bearing}°)` : '';
-  banner.textContent = `Source : ${d.source} | ${d.name || 'Opérateur'} — ${d.country || ''}${distTxt}`;
-}
-
-async function saveQso() {
-  const call = document.getElementById('qCall').value.trim().toUpperCase();
-  if (!call) { alert('Indiquez un indicatif.'); return; }
-  const payload = {
-    call: call,
-    freq: document.getElementById('qFreq').value.trim(),
-    band: document.getElementById('qBand').value,
-    mode: document.getElementById('qMode').value,
-    rst_sent: document.getElementById('qRstS').value.trim(),
-    rst_rcvd: document.getElementById('qRstR').value.trim(),
-    gridsquare: document.getElementById('qGrid').value.trim(),
-    name: document.getElementById('qName').value.trim(),
-    country: document.getElementById('qCountry').value.trim(),
-    comment: document.getElementById('qComment').value.trim()
-  };
-  await fetch('/api/qsos', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-  document.getElementById('qCall').value = '';
-  document.getElementById('qGrid').value = '';
-  document.getElementById('qName').value = '';
-  document.getElementById('qCountry').value = '';
-  document.getElementById('qComment').value = '';
-  document.getElementById('lookupBanner').textContent = '';
-  await loadQsos();
-}
-
-async function deleteQso(id) {
-  if (!confirm('Supprimer ce QSO ?')) return;
-  await fetch('/api/qsos/' + id, { method: 'DELETE' });
-  await loadQsos();
-}
-
-async function importAdifFile(input) {
-  if (!input.files || !input.files[0]) return;
-
-  const wrap = document.getElementById('adifProgressWrap');
-  const bar = document.getElementById('adifProgressBar');
-  const txt = document.getElementById('adifProgressText');
-  const pctEl = document.getElementById('adifProgressPct');
-
-  wrap.style.display = 'block';
-  bar.style.width = '5%';
-  bar.style.background = 'var(--accent)';
-  pctEl.textContent = '0%';
-  txt.textContent = `Lecture de ${input.files[0].name}...`;
-
-  const fd = new FormData();
-  fd.append('file', input.files[0]);
-
-  try {
-    const res = await fetch('/api/import_adif', { method: 'POST', body: fd });
-    if (!res.ok) throw new Error('Erreur serveur HTTP ' + res.status);
-
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    let last = { imported: 0, skipped: 0, total: 0 };
-
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split('\n');
-      buffer = lines.pop();
-      for (const line of lines) {
-        if (!line.trim()) continue;
-        const d = JSON.parse(line);
-        last = d;
-        bar.style.width = d.pct + '%';
-        pctEl.textContent = d.pct + '%';
-        txt.textContent = `Traitement : ${d.current}/${d.total} — ${d.imported} ajoutés, ${d.skipped} doublons`;
-      }
-    }
-
-    bar.style.width = '100%';
-    bar.style.background = 'var(--accent-2)';
-    pctEl.textContent = '100%';
-    txt.textContent = `✅ Import terminé : ${last.imported} ajoutés, ${last.skipped} doublons ignorés (sur ${last.total} lus).`;
-    await loadQsos();
-  } catch (err) {
-    bar.style.width = '100%';
-    bar.style.background = 'var(--danger)';
-    pctEl.textContent = 'Erreur';
-    txt.textContent = `❌ Échec de l'import ADIF : ${err.message}`;
-  } finally {
-    input.value = '';
-  }
-}
-
-async function loadQsos() {
-  const res = await fetch('/api/qsos');
-  allQsos = await res.json();
-  const modes = [...new Set(allQsos.map(q => q.mode).filter(Boolean))].sort();
-  const sel = document.getElementById('filterMode');
-  const cur = sel.value;
-  sel.innerHTML = '<option value="">Tous modes</option>' + modes.map(m => `<option value="${m}">${m}</option>`).join('');
-  sel.value = cur;
-  renderQsoTable();
-  renderMapMarkers();
-  renderStats();
-}
-
-function renderQsoTable() {
-  const txt = document.getElementById('filterText').value.toLowerCase();
-  const mod = document.getElementById('filterMode').value;
-  const filtered = allQsos.filter(q => {
-    if (mod && q.mode !== mod) return false;
-    if (txt) {
-      const hay = `${q.call} ${q.country} ${q.name} ${q.gridsquare} ${q.band} ${q.mode}`.toLowerCase();
-      if (!hay.includes(txt)) return false;
-    }
-    return true;
-  });
-  document.getElementById('qsoTbody').innerHTML = filtered.map(q => `
-    <tr>
-      <td>${q.qso_date}</td>
-      <td>${q.time_on}</td>
-      <td><b>${q.call}</b></td>
-      <td><span class="badge">${q.band || '-'}</span></td>
-      <td>${q.freq || '-'}</td>
-      <td>${q.mode}</td>
-      <td>${q.rst_sent} / ${q.rst_rcvd}</td>
-      <td>${q.gridsquare || '-'}</td>
-      <td>${q.distance_km ? q.distance_km + ' km' : '-'}</td>
-      <td>${q.bearing !== null && q.bearing !== undefined ? q.bearing + '°' : '-'}</td>
-      <td>${q.name || ''} ${q.country ? '(' + q.country + ')' : ''}</td>
-      <td>${q.source}</td>
-      <td><button class="btn btn-danger" onclick="deleteQso(${q.id})">✕</button></td>
-    </tr>
-  `).join('');
-}
-
-function renderMapMarkers() {
-  if (!qsoLayerGroup) return;
-  qsoLayerGroup.clearLayers();
-  let plotted = 0;
-  allQsos.forEach(q => {
-    if (q.lat !== null && q.lon !== null) {
-      plotted++;
-      L.circleMarker([q.lat, q.lon], {
-        radius: 5, color: '#38bdf8', fillColor: '#38bdf8', fillOpacity: 0.85
-      }).addTo(qsoLayerGroup).bindPopup(`<b>${q.call}</b> (${q.mode} ${q.band || ''})<br>${q.gridsquare || ''} — ${q.country || ''}`);
-      if (appConfig.MY_LAT && appConfig.MY_LON) {
-        L.polyline([[appConfig.MY_LAT, appConfig.MY_LON], [q.lat, q.lon]], {
-          color: '#38bdf8', weight: 1.3, opacity: 0.45
-        }).addTo(qsoLayerGroup);
-      }
-    }
-  });
-  document.getElementById('mapCounter').textContent = `${plotted} QSO tracés`;
-}
-
-function renderStats() {
-  document.getElementById('stTotal').textContent = allQsos.length;
-  const countries = new Set(allQsos.map(q => q.country).filter(Boolean));
-  document.getElementById('stCountries').textContent = countries.size;
-  const maxD = allQsos.reduce((m, q) => Math.max(m, q.distance_km || 0), 0);
-  document.getElementById('stMaxDist').textContent = maxD + ' km';
-
-  const byMode = {}, byBand = {};
-  allQsos.forEach(q => {
-    if (q.mode) byMode[q.mode] = (byMode[q.mode] || 0) + 1;
-    if (q.band) byBand[q.band] = (byBand[q.band] || 0) + 1;
-  });
-  const topM = Object.entries(byMode).sort((a,b) => b[1]-a[1])[0];
-  document.getElementById('stTopMode').textContent = topM ? `${topM[0]} (${topM[1]})` : '-';
-
-  const renderBars = (obj) => Object.entries(obj).sort((a,b) => b[1]-a[1]).map(([k, v]) => {
-    const pct = allQsos.length ? Math.round((v / allQsos.length) * 100) : 0;
-    return `<div style="margin-bottom:8px;">
-      <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span><b>${k}</b></span><span>${v} (${pct}%)</span></div>
-      <div style="background:#0b1222; height:8px; border-radius:4px; overflow:hidden; margin-top:3px;">
-        <div style="background:var(--accent); width:${pct}%; height:100%;"></div>
-      </div>
-    </div>`;
-  }).join('') || '<p style="color:var(--muted);">Aucune donnée</p>';
-
-  document.getElementById('statsBands').innerHTML = renderBars(byBand);
-  document.getElementById('statsModes').innerHTML = renderBars(byMode);
-}
-
-async function loadDxSpots() {
-  const tbody = document.getElementById('dxTbody');
-  tbody.innerHTML = '<tr><td colspan="7">Chargement des spots DX...</td></tr>';
-  const res = await fetch('/api/dxspots');
-  const d = await res.json();
-  if (!d.ok || !d.spots.length) {
-    tbody.innerHTML = '<tr><td colspan="7">Aucun spot disponible.</td></tr>';
-    return;
-  }
-  tbody.innerHTML = d.spots.map(s => `
-    <tr>
-      <td>${s.time}</td>
-      <td><b>${s.dx_call}</b></td>
-      <td>${s.freq_mhz} MHz</td>
-      <td><span class="badge">${s.band || '-'}</span></td>
-      <td>${s.spotter}</td>
-      <td>${s.comment}</td>
-      <td><button class="btn" style="padding:4px 9px; font-size:0.78rem;" onclick="prepareFromSpot('${s.dx_call}','${s.freq_mhz}','${s.band}')">Logger</button></td>
-    </tr>
-  `).join('');
-}
-
-function prepareFromSpot(call, freq, band) {
-  openTab('tab-map', document.querySelectorAll('.tab-btn')[0]);
-  document.getElementById('qCall').value = call;
-  document.getElementById('qFreq').value = freq;
-  if (band) document.getElementById('qBand').value = band;
-  lookupCall();
-}
-
-async function pollUdp() {
-  try {
-    const res = await fetch('/api/udp_status');
-    const d = await res.json();
-    const st = d.status;
-    document.getElementById('udpBadge').textContent = st.listening
-      ? `Écoute UDP :${st.port} | Paquets : ${st.rx_count} | Client : ${st.last_client || '-'}`
-      : `Port UDP ${st.port} occupé`;
-    document.getElementById('udpTbody').innerHTML = (d.events || []).map(ev => `
-      <tr>
-        <td>${ev.ts}</td>
-        <td><span class="badge">${ev.type}</span></td>
-        <td>${ev.client || '-'}</td>
-        <td>${ev.freq || ''} ${ev.mode || ''}</td>
-        <td>${ev.msg}</td>
-      </tr>
-    `).join('');
-  } catch (e) {}
-}
-setInterval(pollUdp, 3000);
-
-window.addEventListener('DOMContentLoaded', async () => {
-  initMap();
-  await loadConfig();
-  await loadQsos();
-  pollUdp();
-});
-</script>
-</body>
-</html>
-"""
-
-@app.route("/")
-def index():
-    return render_template_string(HTML_PAGE)
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8088, debug=False)
+            <input type="text" id="qFreq" placeholder="14.07
