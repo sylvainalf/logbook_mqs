@@ -1096,7 +1096,7 @@ function openTab(id, btn) {
 
 function initMap() {
   map = L.map('map', { worldCopyJump: true }).setView([33.5, -7.6], 3);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
     attribution: '&copy; OpenStreetMap &copy; CARTO',
     maxZoom: 18
   }).addTo(map);
