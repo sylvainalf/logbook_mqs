@@ -1,0 +1,10 @@
+services:
+  logbook_mqs:
+    build: .
+    container_name: logbook_mqs
+    restart: unless-stopped
+    ports:
+      - "8090:808_"
+      - "2237:2237/udp"
+    volumes:
+      - ./data:/data
