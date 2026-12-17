@@ -1096,10 +1096,10 @@ function openTab(id, btn) {
 
 function initMap() {
   map = L.map('map', { worldCopyJump: true }).setView([33.5, -7.6], 3);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    maxZoom: 18
-  }).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; National Geographic',
+    maxZoom: 16
+}).addTo(map);
   qsoLayerGroup = L.layerGroup().addTo(map);
   try {
     terminatorLayer = L.terminator({ fillOpacity: 0.28, color: '#38bdf8', weight: 1 }).addTo(map);
